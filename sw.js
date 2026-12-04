@@ -88,26 +88,35 @@ self.addEventListener("fetch", function(event) {
   // First visit (nothing cached) or cache miss falls straight to the network.
   event.respondWith(
     caches.match(event.request).then(function(cached){
+      var bg = Promise.resolve();
+      /* clone now: once `cached` is handed to the page its body is used up */
+      var cachedCopy = cached ? cached.clone() : null;
       var network = fetch(event.request, {cache: "no-store"}).then(function(res){
         if (res && res.ok) {
           var copy = res.clone();
-          var changed = false;
-          if (cached) {
-            var a = cached.headers.get("etag") || cached.headers.get("last-modified") || cached.headers.get("content-length");
-            var b = res.headers.get("etag") || res.headers.get("last-modified") || res.headers.get("content-length");
-            changed = !!(a && b && a !== b);
+          /* Decide "is there an update?" by comparing the actual page text, not
+             ETag / Last-Modified / Content-Length: the CDN returns different
+             header values for identical content (and encoded vs decoded sizes),
+             which made the "Update available" banner appear when nothing changed. */
+          var changedP = Promise.resolve(false);
+          if (cachedCopy && event.request.mode === "navigate") {
+            changedP = Promise.all([cachedCopy.text(), res.clone().text()])
+              .then(function(x){ return x[0] !== x[1]; })
+              .catch(function(){ return false; });
           }
-          caches.open(CACHE_NAME).then(function(c){ return c.put(event.request, copy); }).then(function(){
-            if (changed && event.request.mode === "navigate") {
-              self.clients.matchAll({type: "window"}).then(function(list){
-                list.forEach(function(cl){ cl.postMessage({type: "shell-updated"}); });
-              });
-            }
+          bg = changedP.then(function(changed){
+            return caches.open(CACHE_NAME).then(function(c){ return c.put(event.request, copy); }).then(function(){
+              if (changed) {
+                self.clients.matchAll({type: "window"}).then(function(list){
+                  list.forEach(function(cl){ cl.postMessage({type: "shell-updated"}); });
+                });
+              }
+            });
           });
         }
         return res;
       });
-      if (cached) { event.waitUntil(network.catch(function(){})); return cached; }
+      if (cached) { event.waitUntil(network.then(function(){ return bg; }).catch(function(){})); return cached; }
       return network.catch(function(){ return caches.match(APP_SHELL_URL); });
     })
   );
