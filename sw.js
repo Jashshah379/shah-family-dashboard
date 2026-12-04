@@ -6,7 +6,7 @@
    (React/ReactDOM at pinned versions, Google Fonts) rarely change, so
    those use cache-first for speed.
 */
-const CACHE_NAME = "shah-wealth-v2"; // bumped: v1 could serve stale entries cached before the no-store fix below
+const CACHE_NAME = "shah-wealth-v3"; // bumped: v1 could serve stale entries cached before the no-store fix below
 const APP_SHELL_URL = self.registration.scope; // the deployed index.html itself
 
 const CDN_HOSTS = ["unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com"];
@@ -79,23 +79,35 @@ self.addEventListener("fetch", function(event) {
     return;
   }
 
-  // Network-first for the app shell itself and any same-origin request:
-  // always prefer the live, current data. cache:"no-store" forces this to
-  // genuinely bypass the browser's own HTTP cache (not just this service
-  // worker's Cache API) — without it, a default fetch() can silently
-  // return a cached response per the server's Cache-Control headers, which
-  // would defeat the whole point of "network-first" here. Only serve the
-  // Cache API copy if the network request genuinely fails (offline, DNS
-  // failure, etc).
+  // Stale-while-revalidate for the app shell: show the cached copy
+  // instantly (the page is ~2.8MB, so waiting on the network every launch
+  // is the biggest cost), and in the background fetch the latest with
+  // cache:"no-store". If the latest differs from what was just served, tell
+  // the open pages so they show the "Update available / Reload" banner.
+  // First visit (nothing cached) or cache miss falls straight to the network.
   event.respondWith(
-    fetch(event.request, {cache: "no-store"}).then(function(res){
-      var copy = res.clone();
-      caches.open(CACHE_NAME).then(function(c){ c.put(event.request, copy); });
-      return res;
-    }).catch(function(){
-      return caches.match(event.request).then(function(cached){
-        return cached || caches.match(APP_SHELL_URL);
+    caches.match(event.request).then(function(cached){
+      var network = fetch(event.request, {cache: "no-store"}).then(function(res){
+        if (res && res.ok) {
+          var copy = res.clone();
+          var changed = false;
+          if (cached) {
+            var a = cached.headers.get("etag") || cached.headers.get("last-modified") || cached.headers.get("content-length");
+            var b = res.headers.get("etag") || res.headers.get("last-modified") || res.headers.get("content-length");
+            changed = !!(a && b && a !== b);
+          }
+          caches.open(CACHE_NAME).then(function(c){ return c.put(event.request, copy); }).then(function(){
+            if (changed && event.request.mode === "navigate") {
+              self.clients.matchAll({type: "window"}).then(function(list){
+                list.forEach(function(cl){ cl.postMessage({type: "shell-updated"}); });
+              });
+            }
+          });
+        }
+        return res;
       });
+      if (cached) { event.waitUntil(network.catch(function(){})); return cached; }
+      return network.catch(function(){ return caches.match(APP_SHELL_URL); });
     })
   );
 });
