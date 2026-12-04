@@ -32,7 +32,8 @@ jobs:
           # every deployment despite being correctly committed to the repo.
           # That's the real reason the app icon, favicon, and service worker
           # never actually updated on the live site all session.
-          cp index.html _site/
+          # app code is split into a cached app.js (faster repeat loads); falls back to the plain page if the build step fails
+          python3 build_site.py index.html _site || cp index.html _site/
           cp .nojekyll _site/
           cp manifest.json _site/ 2>/dev/null || true
           cp sw.js _site/ 2>/dev/null || true
