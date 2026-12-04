@@ -6,7 +6,7 @@
    (React/ReactDOM at pinned versions, Google Fonts) rarely change, so
    those use cache-first for speed.
 */
-const CACHE_NAME = "shah-wealth-v3"; // bumped: v1 could serve stale entries cached before the no-store fix below
+const CACHE_NAME = "shah-wealth-v4"; // bumped: v1 could serve stale entries cached before the no-store fix below
 const APP_SHELL_URL = self.registration.scope; // the deployed index.html itself
 
 const CDN_HOSTS = ["unpkg.com", "fonts.googleapis.com", "fonts.gstatic.com"];
@@ -61,7 +61,8 @@ self.addEventListener("fetch", function(event) {
   var url = new URL(event.request.url);
   if (event.request.method !== "GET") return; // never intercept non-GET
 
-  var isCdn = CDN_HOSTS.indexOf(url.hostname) !== -1;
+  /* app.js is versioned by content hash (?v=...) and vendor/ is pinned, so both are safe to serve cache-first */
+  var isCdn = CDN_HOSTS.indexOf(url.hostname) !== -1 || (url.origin === self.location.origin && (/\/vendor\//.test(url.pathname) || (/\/app\.js$/.test(url.pathname) && url.search.indexOf("v=") !== -1)));
 
   if (isCdn) {
     // Cache-first: these are pinned versions, unlikely to change, and

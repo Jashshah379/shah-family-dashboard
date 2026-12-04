@@ -28,7 +28,7 @@ html = html.replace(old_boot, "if (window.__appErr) throw new Error('Runtime: '+
 html = html.replace(m.group(0), "")
 tag = '<script src="app.js?v=%s" defer></script>' % ver
 # run right after ReactDOM (both deferred, so order is preserved), before DOMContentLoaded fires
-anchor = '<script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.production.min.js" defer></script>'
+anchor = '<script src="vendor/react-dom.production.min.js" defer></script>'
 if anchor not in html:
     sys.exit("react-dom tag not found")
 html = html.replace(anchor, anchor + "\n" + tag)
