@@ -99,7 +99,7 @@ self.addEventListener("fetch", function(event) {
              header values for identical content (and encoded vs decoded sizes),
              which made the "Update available" banner appear when nothing changed. */
           var changedP = Promise.resolve(false);
-          if (cachedCopy && event.request.mode === "navigate") {
+          if (cachedCopy && event.request.mode === "navigate" && !/capital-gains\.html$/.test(url.pathname)) {
             changedP = Promise.all([cachedCopy.text(), res.clone().text()])
               .then(function(x){ return x[0] !== x[1]; })
               .catch(function(){ return false; });
