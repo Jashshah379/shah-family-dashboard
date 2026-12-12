@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Manually-researched, curated fundamentals data with qualitative flags (promoter holding trends, red/green flags, etc). Takes priority over the app's live /fundamentals worker endpoint when a stock exists here. Fetched by the app at runtime from GitHub, so updates to this file don't require rebuilding/redeploying the app itself.",
-    "lastUpdated": "2026-09-04",
+    "lastUpdated": "2026-12-12",
     "stockCount": 27,
     "schema": {
       "name": "Display name",
@@ -22,14 +22,14 @@
     "FLUOROCHEM": {
       "name": "Gujarat Fluorochemicals",
       "tier": "full",
-      "source": "screener.in / tijorifinance.com",
-      "asOfDate": "2026-08-15",
-      "pe": 69.95,
-      "roe": 7.85,
-      "roce": null,
+      "source": "screener.in",
+      "asOfDate": "2026-11-03",
+      "pe": 91.3,
+      "roe": 7.82,
+      "roce": 9.64,
       "de": 0.28,
       "opm": 25.84,
-      "roe3yr": null,
+      "roe3yr": 7.94,
       "flags": []
     },
     "PTCIL": {
@@ -74,14 +74,14 @@
     "LINDEINDIA": {
       "name": "Linde India",
       "tier": "full",
-      "source": "tijorifinance.com / gurufocus.com",
-      "asOfDate": "2026-09-03",
-      "pe": 109,
-      "roe": 11.91,
-      "roce": 12.74,
+      "source": "screener.in",
+      "asOfDate": "2026-12-01",
+      "pe": 111,
+      "roe": 13.8,
+      "roce": 18.2,
       "de": 0.02,
       "opm": 35.92,
-      "roe3yr": 13,
+      "roe3yr": 13.0,
       "flags": [
         {
           "text": "Almost debt free",
@@ -230,11 +230,11 @@
     "CDSL": {
       "name": "CDSL",
       "tier": "full",
-      "source": "tijorifinance.com / screener.in",
-      "asOfDate": "2026-09-03",
-      "pe": 61.05,
-      "roe": 29.92,
-      "roce": 34.82,
+      "source": "screener.in",
+      "asOfDate": "2026-11-05",
+      "pe": 57.6,
+      "roe": 24.5,
+      "roce": 32.0,
       "de": 0.02,
       "opm": 51.17,
       "roe3yr": 29.2,
