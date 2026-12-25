@@ -162,12 +162,12 @@
    "opm": 30,
    "roe3yr": 7.1,
    "promoterHolding": 32.72,
-   "rating": "4.5/10",
+   "rating": "3.9/10",
    "scorecard": {
-    "growth": 6,
-    "profitability": 4,
-    "balanceSheet": 6,
-    "cashQuality": 3,
+    "growth": 3,
+    "profitability": 3,
+    "balanceSheet": 8,
+    "cashQuality": 1,
     "governance": 4,
     "valuation": 6
    },
@@ -196,7 +196,8 @@
      "text": "5-yr sales CAGR 33%, profit CAGR 32%; trades at 1.2x book",
      "positive": true
     }
-   ]
+   ],
+   "ratingLabel": "Weak"
   },
   "LINDEINDIA": {
    "name": "Linde India",
