@@ -1,834 +1,2125 @@
 {
-  "_meta": {
-    "description": "Manually-researched, curated fundamentals data with qualitative flags (promoter holding trends, red/green flags, etc). Takes priority over the app's live /fundamentals worker endpoint when a stock exists here. Fetched by the app at runtime from GitHub, so updates to this file don't require rebuilding/redeploying the app itself.",
-    "lastUpdated": "2026-12-25",
-    "stockCount": 27,
-    "schema": {
-      "name": "Display name",
-      "tier": "full | partial",
-      "source": "Where the data came from (e.g. tijorifinance.com, screener.in)",
-      "asOfDate": "ISO date when this was researched",
-      "pe": "Price/Earnings ratio (valuation, not scored)",
-      "roe": "Return on Equity %, or null if unavailable",
-      "roce": "Return on Capital Employed %, or null if unavailable",
-      "de": "Debt/Equity ratio (decimal, e.g. 0.28), or null",
-      "opm": "Operating Profit Margin %, or null",
-      "roe3yr": "3-year average ROE % for trend comparison, or null",
-      "promoterHolding": "Promoter holding %, or omitted if unknown",
-      "flags": "Array of {text, positive} qualitative signals"
-    }
-  },
-  "stocks": {
-    "FLUOROCHEM": {
-      "name": "Gujarat Fluorochemicals",
-      "tier": "full",
-      "source": "screener.in",
-      "asOfDate": "2026-11-03",
-      "pe": 91.3,
-      "roe": 7.82,
-      "roce": 9.64,
-      "de": 0.28,
-      "opm": 25.84,
-      "roe3yr": 7.94,
-      "flags": []
-    },
-    "PTCIL": {
-      "name": "PTC Industries",
-      "tier": "full",
-      "source": "screener.in / simplywall.st",
-      "asOfDate": "2026-08-15",
-      "pe": 341,
-      "roe": 6.99,
-      "roce": null,
-      "de": 0.04,
-      "opm": 17.61,
-      "roe3yr": null,
-      "flags": []
-    },
-    "NELCO": {
-      "name": "Nelco",
-      "tier": "full",
-      "source": "stockanalysis.com / simplywall.st",
-      "asOfDate": "2026-08-15",
-      "pe": 241,
-      "roe": 7.58,
-      "roce": null,
-      "de": 0.41,
-      "opm": null,
-      "roe3yr": null,
-      "flags": []
-    },
-    "GENESYS": {
-      "name": "Genesys International",
-      "tier": "full",
-      "source": "screener.in + Q2 FY27 results (13-Nov-2026)",
-      "asOfDate": "2026-12-25",
-      "pe": 34.4,
-      "roe": 5.72,
-      "roce": 8.32,
-      "de": 0.2,
-      "opm": 30,
-      "roe3yr": 7.1,
-      "promoterHolding": 32.72,
-      "rating": "4.5/10",
-      "scorecard": {
-        "growth": 6,
-        "profitability": 4,
-        "balanceSheet": 6,
-        "cashQuality": 3,
-        "governance": 4,
-        "valuation": 6
-      },
-      "flags": [
-        {
-          "text": "TTM profit down 50%; Q2 FY27 profit down 46% YoY",
-          "positive": false
-        },
-        {
-          "text": "Customers take 226 days to pay; FY26 free cash flow negative, H1 FY27 operating cash flow -Rs 42.6 Cr",
-          "positive": false
-        },
-        {
-          "text": "Operating margin fell from 46% (FY25) to ~30%; ROE ~6%, ROCE ~8%",
-          "positive": false
-        },
-        {
-          "text": "Promoter holding low at 32.7% (down 6.9 pts over 3 yrs, up slightly last quarter)",
-          "positive": false
-        },
-        {
-          "text": "Low debt (D/E ~0.2); Rs 64 Cr QIP funds unspent, Rs 40 Cr proposed for bank-debt repayment",
-          "positive": true
-        },
-        {
-          "text": "5-yr sales CAGR 33%, profit CAGR 32%; trades at 1.2x book",
-          "positive": true
-        }
-      ]
-    },
-    "LINDEINDIA": {
-      "name": "Linde India",
-      "tier": "full",
-      "source": "screener.in",
-      "asOfDate": "2026-12-01",
-      "pe": 111,
-      "roe": 13.8,
-      "roce": 18.2,
-      "de": 0.02,
-      "opm": 35.92,
-      "roe3yr": 13.0,
-      "flags": [
-        {
-          "text": "Almost debt free",
-          "positive": true
-        },
-        {
-          "text": "Healthy dividend payout 21.8%",
-          "positive": true
-        },
-        {
-          "text": "Poor sales growth (11.5% over 5yrs)",
-          "positive": false
-        },
-        {
-          "text": "Low ROE vs history (13.0% 3yr avg)",
-          "positive": false
-        }
-      ]
-    },
-    "SYRMA": {
-      "name": "Syrma SGS Technology",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 75.16,
-      "roe": 9.71,
-      "roce": 14.97,
-      "de": 0.35,
-      "opm": 11.11,
-      "roe3yr": 10.4,
-      "flags": [
-        {
-          "text": "Debt reduced over past 5yrs (33.5% → 9.8%)",
-          "positive": true
-        },
-        {
-          "text": "Low ROE (10.4% 3yr avg)",
-          "positive": false
-        }
-      ]
-    },
-    "FORCEMOT": {
-      "name": "Force Motors",
-      "tier": "full",
-      "source": "tijorifinance.com / simplywall.st",
-      "asOfDate": "2026-09-03",
-      "pe": 18.5,
-      "roe": 28.89,
-      "roce": 29.1,
-      "de": 0.006,
-      "opm": 16.08,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "Almost debt free",
-          "positive": true
-        },
-        {
-          "text": "Good profit growth (62.4% CAGR over 5yrs)",
-          "positive": true
-        },
-        {
-          "text": "Piotroski F-Score 9 (Above Average)",
-          "positive": true
-        }
-      ]
-    },
-    "MTARTECH": {
-      "name": "MTAR Technologies",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 169,
-      "roe": 7.26,
-      "roce": 11.16,
-      "de": 0.24,
-      "opm": 19.54,
-      "roe3yr": 9.63,
-      "flags": [
-        {
-          "text": "Low ROE (9.63% 3yr avg)",
-          "positive": false
-        },
-        {
-          "text": "Debtor days increased 115→140",
-          "positive": false
-        },
-        {
-          "text": "Promoters selling shares in open market",
-          "positive": false
-        },
-        {
-          "text": "Trading at premium to 3yr avg valuation",
-          "positive": false
-        }
-      ]
-    },
-    "SANSERA": {
-      "name": "Sansera Engineering",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 56.97,
-      "roe": 7.82,
-      "roce": 10.15,
-      "de": 0.11,
-      "opm": 18.07,
-      "roe3yr": 11.3,
-      "flags": [
-        {
-          "text": "Strong balance sheet, no solvency/liquidity concerns",
-          "positive": true
-        },
-        {
-          "text": "Low ROE (11.3% 3yr avg)",
-          "positive": false
-        }
-      ]
-    },
-    "INOXWIND": {
-      "name": "Inox Wind",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 34.05,
-      "roe": 8.88,
-      "roce": 13.35,
-      "de": 0.3,
-      "opm": 21.4,
-      "roe3yr": 7.03,
-      "flags": [
-        {
-          "text": "High debtor days (353 days)",
-          "positive": false
-        },
-        {
-          "text": "Promoter holding decreased -27.8% over 3yrs",
-          "positive": false
-        },
-        {
-          "text": "Working capital days rising (168→267)",
-          "positive": false
-        }
-      ]
-    },
-    "CDSL": {
-      "name": "CDSL",
-      "tier": "full",
-      "source": "screener.in",
-      "asOfDate": "2026-11-05",
-      "pe": 57.6,
-      "roe": 24.5,
-      "roce": 32.0,
-      "de": 0.02,
-      "opm": 51.17,
-      "roe3yr": 29.2,
-      "flags": [
-        {
-          "text": "Almost debt free",
-          "positive": true
-        },
-        {
-          "text": "Strong 3yr ROE track record (29.2%)",
-          "positive": true
-        },
-        {
-          "text": "Healthy dividend payout 54.3%",
-          "positive": true
-        }
-      ]
-    },
-    "DREDGECORP": {
-      "name": "Dredging Corporation of India",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 83.11,
-      "roe": null,
-      "roce": -0.32,
-      "de": 0.76,
-      "opm": 19.88,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "ROE unavailable/negative — earnings have been volatile in recent years",
-          "positive": false
-        },
-        {
-          "text": "Negative ROCE — poor recent capital efficiency",
-          "positive": false
-        },
-        {
-          "text": "Net debt increasing (₹326Cr → ₹875Cr YoY)",
-          "positive": false
-        }
-      ]
-    },
-    "HAPPYFORGE": {
-      "name": "Happy Forgings",
-      "tier": "full",
-      "source": "tijorifinance.com / simplywall.st",
-      "asOfDate": "2026-09-03",
-      "pe": 43.42,
-      "roe": 14.46,
-      "roce": 19.43,
-      "de": 0.12,
-      "opm": 30.44,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "Revenue CAGR 20.35% vs industry median 10.29%",
-          "positive": true
-        },
-        {
-          "text": "No promoter pledge",
-          "positive": true
-        },
-        {
-          "text": "Independently rated \"good quality\" (MoneyWorks4Me)",
-          "positive": true
-        },
-        {
-          "text": "Receivables rising faster than sales — watch cash conversion",
-          "positive": false
-        }
-      ]
-    },
-    "ATGL": {
-      "name": "Adani Total Gas",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 121,
-      "roe": 13.48,
-      "roce": 14.75,
-      "de": 0.45,
-      "opm": null,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "Promoter has not sold any shares in last 90 days",
-          "positive": true
-        },
-        {
-          "text": "Trading at a discount to 3yr historic valuations",
-          "positive": true
-        },
-        {
-          "text": "Profit declining YoY (₹668Cr→₹654Cr→₹626Cr TTM)",
-          "positive": false
-        },
-        {
-          "text": "Net debt increasing (₹809Cr→₹1,437Cr)",
-          "positive": false
-        }
-      ]
-    },
-    "TIMETECHNO": {
-      "name": "Time Technoplast",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 19.7,
-      "roe": 13.41,
-      "roce": 18.71,
-      "de": 0.22,
-      "opm": 14.66,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "Profit accelerating (₹310Cr→₹388Cr→₹477Cr TTM)",
-          "positive": true
-        },
-        {
-          "text": "Net debt sharply down (₹310Cr→₹60Cr)",
-          "positive": true
-        },
-        {
-          "text": "ROCE increased over last 3 years",
-          "positive": true
-        }
-      ]
-    },
-    "JSWSTEEL": {
-      "name": "JSW Steel",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 14.11,
-      "roe": 4.41,
-      "roce": 7.95,
-      "de": 1.21,
-      "opm": 16.08,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "Low ROE for the industry (~11% metals/mining avg)",
-          "positive": false
-        },
-        {
-          "text": "Sharp recent profit turnaround (₹3,504Cr→₹28,468Cr TTM)",
-          "positive": true
-        },
-        {
-          "text": "Net debt cut dramatically (₹69,398Cr→₹13,774Cr)",
-          "positive": true
-        },
-        {
-          "text": "Elevated leverage (D/E 1.21)",
-          "positive": false
-        }
-      ]
-    },
-    "JUSTDIAL": {
-      "name": "Just Dial",
-      "tier": "full",
-      "source": "tijorifinance.com / screener.in",
-      "asOfDate": "2026-09-04",
-      "pe": 11.99,
-      "roe": 12.68,
-      "roce": 13.86,
-      "de": 0,
-      "opm": 29.45,
-      "roe3yr": 3.71,
-      "promoterHolding": 74.1,
-      "flags": [
-        {
-          "text": "Promoter has not sold any shares in last 90 days",
-          "positive": true
-        },
-        {
-          "text": "Promoter holding high and stable at ~74%",
-          "positive": true
-        },
-        {
-          "text": "Debt free",
-          "positive": true
-        },
-        {
-          "text": "Other income component makes ratios look optically better — check earnings quality",
-          "positive": false
-        },
-        {
-          "text": "Retail buying heavily — can be a sign of exuberance",
-          "positive": false
-        }
-      ]
-    },
-    "HFCL": {
-      "name": "HFCL",
-      "tier": "full",
-      "source": "tijorifinance.com / screener.in",
-      "asOfDate": "2026-09-04",
-      "pe": 54.88,
-      "roe": 4.25,
-      "roce": 8.61,
-      "de": 0.37,
-      "opm": 19.14,
-      "roe3yr": null,
-      "promoterHolding": 28.29,
-      "flags": [
-        {
-          "text": "Promoter holding stable quarter-on-quarter",
-          "positive": true
-        },
-        {
-          "text": "Mutual fund holding increasing (6.68%→6.92%)",
-          "positive": true
-        },
-        {
-          "text": "Promoter holding down 11 percentage points over 3 years",
-          "positive": false
-        },
-        {
-          "text": "Possible aggressive revenue recognition — receivables rising faster than sales",
-          "positive": false
-        },
-        {
-          "text": "Poor sales growth, just 2.27% over 5 years",
-          "positive": false
-        },
-        {
-          "text": "Trading at 6.9x book value — rich valuation",
-          "positive": false
-        }
-      ]
-    },
-    "ASTRAZEN": {
-      "name": "AstraZeneca Pharma India",
-      "tier": "full",
-      "source": "tijorifinance.com / simplywall.st",
-      "asOfDate": "2026-09-04",
-      "pe": 101.54,
-      "roe": 15.02,
-      "roce": 27.39,
-      "de": 0.025,
-      "opm": 16.01,
-      "roe3yr": null,
-      "promoterHolding": 75,
-      "flags": [
-        {
-          "text": "ROCE has increased over the last 3 years",
-          "positive": true
-        },
-        {
-          "text": "Promoter holding high and stable at 75% (AstraZeneca plc parent)",
-          "positive": true
-        },
-        {
-          "text": "Working capital under control",
-          "positive": true
-        },
-        {
-          "text": "Earnings considered a poor guide for underlying profitability (SimplyWall.st)",
-          "positive": false
-        },
-        {
-          "text": "Trading at a premium to its own 3yr historic valuations",
-          "positive": false
-        }
-      ]
-    },
-    "3MINDIA": {
-      "name": "3M India",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-04",
-      "pe": 67.31,
-      "roe": 25.78,
-      "roce": 40.19,
-      "de": 0,
-      "opm": 19.54,
-      "roe3yr": null,
-      "promoterHolding": 75,
-      "flags": [
-        {
-          "text": "Debt free",
-          "positive": true
-        },
-        {
-          "text": "ROCE has increased over the last 3 years",
-          "positive": true
-        },
-        {
-          "text": "Trading at a discount to its own 3yr historic valuations",
-          "positive": true
-        },
-        {
-          "text": "Working capital under control",
-          "positive": true
-        },
-        {
-          "text": "Promoter holding high and stable at 75% (3M Company, USA parent)",
-          "positive": true
-        }
-      ]
-    },
-    "JPPOWER": {
-      "name": "Jaiprakash Power Ventures",
-      "tier": "full",
-      "source": "tijorifinance.com / screener.in / moneyworks4me.com",
-      "asOfDate": "2026-09-04",
-      "pe": 29.11,
-      "roe": 6.62,
-      "roce": 10.06,
-      "de": 0.31,
-      "opm": 24.57,
-      "roe3yr": null,
-      "promoterHolding": 24,
-      "flags": [
-        {
-          "text": "Revenue CAGR 10.71% vs industry median 0% — gaining share",
-          "positive": true
-        },
-        {
-          "text": "Promoter holding is low at just 24%",
-          "positive": false
-        },
-        {
-          "text": "~73-79% of promoter's stake is pledged — significant financial-distress risk signal",
-          "positive": false
-        },
-        {
-          "text": "Net debt rising sharply (₹644Cr→₹1,351Cr)",
-          "positive": false
-        },
-        {
-          "text": "Profit declining (₹1,022Cr→₹814Cr→₹743Cr TTM)",
-          "positive": false
-        },
-        {
-          "text": "Pays no dividend despite reporting repeated profits",
-          "positive": false
-        }
-      ]
-    },
-    "ARE&M": {
-      "name": "Amara Raja Energy & Mobility",
-      "tier": "full",
-      "source": "tijorifinance.com / screener.in",
-      "asOfDate": "2026-09-04",
-      "pe": 18.93,
-      "roe": 11.06,
-      "roce": 11.51,
-      "de": 0.03,
-      "opm": null,
-      "roe3yr": 11.1,
-      "promoterHolding": 32.86,
-      "flags": [
-        {
-          "text": "Zero promoter pledge",
-          "positive": true
-        },
-        {
-          "text": "Promoter has not sold any shares in last 90 days",
-          "positive": true
-        },
-        {
-          "text": "Revenue CAGR 12.65% vs industry median 5.68% — gaining share",
-          "positive": true
-        },
-        {
-          "text": "Balance sheet strong, minimal solvency/liquidity risk",
-          "positive": true
-        },
-        {
-          "text": "Possible aggressive revenue recognition — receivables rising faster than sales",
-          "positive": false
-        },
-        {
-          "text": "ROCE has decreased even without significant new capex",
-          "positive": false
-        },
-        {
-          "text": "Trading at a premium to its own 3yr historic valuations",
-          "positive": false
-        }
-      ]
-    },
-    "ATUL": {
-      "name": "Atul",
-      "tier": "full",
-      "source": "tijorifinance.com / simplywall.st",
-      "asOfDate": "2026-09-04",
-      "pe": 26.28,
-      "roe": 10.9,
-      "roce": 13.51,
-      "de": 0.03,
-      "opm": null,
-      "roe3yr": null,
-      "promoterHolding": 45.22,
-      "flags": [
-        {
-          "text": "ROCE has increased over the last 3 years",
-          "positive": true
-        },
-        {
-          "text": "Trading at a discount to its own 3yr historic valuations",
-          "positive": true
-        },
-        {
-          "text": "Working capital under control",
-          "positive": true
-        },
-        {
-          "text": "Low debt",
-          "positive": true
-        },
-        {
-          "text": "Earnings declined at -9.2%/yr over 5 years, though last year's growth (42.9%) beat that trend",
-          "positive": false
-        },
-        {
-          "text": "Mutual fund holding decreasing (15.96%→14.51%)",
-          "positive": false
-        },
-        {
-          "text": "Poor sales growth, just 11% over 5 years",
-          "positive": false
-        }
-      ]
-    },
-    "RELIGARE": {
-      "name": "Religare Enterprises",
-      "tier": "full",
-      "source": "tijorifinance.com / screener.in",
-      "asOfDate": "2026-09-04",
-      "pe": 90.59,
-      "roe": 4.98,
-      "roce": 8.52,
-      "de": 0.06,
-      "opm": 1.47,
-      "roe3yr": null,
-      "promoterHolding": 30.27,
-      "flags": [
-        {
-          "text": "Low leverage (D/E 0.06)",
-          "positive": true
-        },
-        {
-          "text": "Very thin operating margin (1.47%) — weak underlying profitability",
-          "positive": false
-        },
-        {
-          "text": "Reports repeated profits but pays no dividend",
-          "positive": false
-        },
-        {
-          "text": "Mutual fund holding decreasing (8.18%→7.14%)",
-          "positive": false
-        },
-        {
-          "text": "Very expensive on trailing earnings (P/E 90.6)",
-          "positive": false
-        }
-      ]
-    },
-    "JIOFIN": {
-      "name": "Jio Financial Services",
-      "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-04",
-      "pe": 73.25,
-      "roe": 1.17,
-      "roce": 1.72,
-      "de": 0.17,
-      "opm": 66.55,
-      "roe3yr": null,
-      "flags": [
-        {
-          "text": "Very low ROE/ROCE — capital not yet deployed at scale (young NBFC)",
-          "positive": false
-        },
-        {
-          "text": "Low leverage for a financial services company (D/E 0.17)",
-          "positive": true
-        }
-      ]
-    },
-    "EPIGRAL": {
-      "name": "Epigral",
-      "tier": "full",
-      "source": "tijorifinance.com / screener.in",
-      "asOfDate": "2026-09-04",
-      "pe": 17.79,
-      "roe": 14.94,
-      "roce": 14.8,
-      "de": 0.25,
-      "opm": 22.2,
-      "roe3yr": null,
-      "promoterHolding": 68.83,
-      "flags": [
-        {
-          "text": "Promoter has not sold any shares in last 90 days",
-          "positive": true
-        },
-        {
-          "text": "Debt reduced from ₹993Cr to ₹593Cr over 3 years",
-          "positive": true
-        },
-        {
-          "text": "Trading at a discount to its own 3yr historic valuations",
-          "positive": true
-        },
-        {
-          "text": "ROCE has decreased even without significant new capex",
-          "positive": false
-        },
-        {
-          "text": "Debtor days rising (42.4→60.2 days) — cash conversion weakening",
-          "positive": false
-        },
-        {
-          "text": "Recent quarter profit declined 37.9% YoY",
-          "positive": false
-        }
-      ]
-    },
-    "TRENT": {
-      "name": "Trent",
-      "tier": "full",
-      "source": "tijorifinance.com / moneyworks4me.com",
-      "asOfDate": "2026-09-04",
-      "pe": 84.19,
-      "roe": 24.62,
-      "roce": 29.61,
-      "de": 0.07,
-      "opm": null,
-      "roe3yr": null,
-      "promoterHolding": 37.01,
-      "flags": [
-        {
-          "text": "Zero promoter pledge (Tata Group)",
-          "positive": true
-        },
-        {
-          "text": "Revenue CAGR 39.3% vs industry median 28.93% — gaining share",
-          "positive": true
-        },
-        {
-          "text": "Profit accelerating (₹1,547Cr→₹1,830Cr TTM)",
-          "positive": true
-        },
-        {
-          "text": "Low leverage (D/E 0.07)",
-          "positive": true
-        },
-        {
-          "text": "Very expensive on trailing earnings (P/E 84)",
-          "positive": false
-        }
-      ]
-    }
+ "_meta": {
+  "description": "Manually-researched, curated fundamentals data with qualitative flags (promoter holding trends, red/green flags, etc). Takes priority over the app's live /fundamentals worker endpoint when a stock exists here. Fetched by the app at runtime from GitHub, so updates to this file don't require rebuilding/redeploying the app itself.",
+  "lastUpdated": "2026-12-25",
+  "stockCount": 27,
+  "schema": {
+   "name": "Display name",
+   "tier": "full | partial",
+   "source": "Where the data came from (e.g. tijorifinance.com, screener.in)",
+   "asOfDate": "ISO date when this was researched",
+   "pe": "Price/Earnings ratio (valuation, not scored)",
+   "roe": "Return on Equity %, or null if unavailable",
+   "roce": "Return on Capital Employed %, or null if unavailable",
+   "de": "Debt/Equity ratio (decimal, e.g. 0.28), or null",
+   "opm": "Operating Profit Margin %, or null",
+   "roe3yr": "3-year average ROE % for trend comparison, or null",
+   "promoterHolding": "Promoter holding %, or omitted if unknown",
+   "flags": "Array of {text, positive} qualitative signals"
   }
+ },
+ "stocks": {
+  "FLUOROCHEM": {
+   "name": "Gujarat Fluorochemicals",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 89.4,
+   "roe": 7.82,
+   "roce": 9.64,
+   "de": 0.35,
+   "opm": 25,
+   "roe3yr": 7.94,
+   "promoterHolding": 61.39,
+   "rating": "5.7/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 4,
+    "balanceSheet": 5,
+    "cashQuality": 8,
+    "governance": 7,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "ROCE only 9.6%",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 89",
+     "positive": false
+    }
+   ]
+  },
+  "PTCIL": {
+   "name": "PTC Industries",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 287,
+   "roe": 7.16,
+   "roce": 8.59,
+   "de": 0.17,
+   "opm": 25,
+   "roe3yr": 7,
+   "promoterHolding": 56.46,
+   "rating": "4.8/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 4,
+    "balanceSheet": 8,
+    "cashQuality": 1,
+    "governance": 4,
+    "valuation": 1
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 124%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 83% YoY",
+     "positive": true
+    },
+    {
+     "text": "Customers take 166 days to pay",
+     "positive": false
+    },
+    {
+     "text": "Negative operating cash flow last year",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.17)",
+     "positive": true
+    },
+    {
+     "text": "ROCE only 8.6%",
+     "positive": false
+    }
+   ]
+  },
+  "NELCO": {
+   "name": "Nelco",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 254,
+   "roe": 0.46,
+   "roce": 7.21,
+   "de": 1.88,
+   "opm": 10,
+   "roe3yr": 9.18,
+   "promoterHolding": 50.09,
+   "rating": "3.9/10",
+   "ratingLabel": "Weak",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 2,
+    "balanceSheet": 2,
+    "cashQuality": 6,
+    "governance": 6,
+    "valuation": 1
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 42%",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Debt/equity 1.88 is high",
+     "positive": false
+    },
+    {
+     "text": "ROCE only 7.2%",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 254",
+     "positive": false
+    }
+   ]
+  },
+  "GENESYS": {
+   "name": "Genesys International",
+   "tier": "full",
+   "source": "screener.in + Q2 FY27 results (13-Nov-2026)",
+   "asOfDate": "2026-12-25",
+   "pe": 34.4,
+   "roe": 5.72,
+   "roce": 8.32,
+   "de": 0.2,
+   "opm": 30,
+   "roe3yr": 7.1,
+   "promoterHolding": 32.72,
+   "rating": "4.5/10",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 4,
+    "balanceSheet": 6,
+    "cashQuality": 3,
+    "governance": 4,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 50%; Q2 FY27 profit down 46% YoY",
+     "positive": false
+    },
+    {
+     "text": "Customers take 226 days to pay; FY26 free cash flow negative, H1 FY27 operating cash flow -Rs 42.6 Cr",
+     "positive": false
+    },
+    {
+     "text": "Operating margin fell from 46% (FY25) to ~30%; ROE ~6%, ROCE ~8%",
+     "positive": false
+    },
+    {
+     "text": "Promoter holding low at 32.7% (down 6.9 pts over 3 yrs, up slightly last quarter)",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E ~0.2); Rs 64 Cr QIP funds unspent, Rs 40 Cr proposed for bank-debt repayment",
+     "positive": true
+    },
+    {
+     "text": "5-yr sales CAGR 33%, profit CAGR 32%; trades at 1.2x book",
+     "positive": true
+    }
+   ]
+  },
+  "LINDEINDIA": {
+   "name": "Linde India",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 106,
+   "roe": 13.6,
+   "roce": 18.2,
+   "de": 0.23,
+   "opm": 32,
+   "roe3yr": 13,
+   "promoterHolding": 75,
+   "rating": "6.2/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 4,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "cashQuality": 9,
+    "governance": 7,
+    "valuation": 1
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit down 31% YoY",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "ROCE 18%",
+     "positive": true
+    },
+    {
+     "text": "Rich valuation: P/E 106",
+     "positive": false
+    }
+   ]
+  },
+  "SYRMA": {
+   "name": "Syrma SGS Technology",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 76.4,
+   "roe": 14.0,
+   "roce": 16.8,
+   "de": 0.27,
+   "opm": 11,
+   "roe3yr": 11,
+   "promoterHolding": 41.72,
+   "rating": "6.9/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 7,
+    "balanceSheet": 8,
+    "cashQuality": 7,
+    "governance": 4,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 85%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 83% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    }
+   ]
+  },
+  "FORCEMOT": {
+   "name": "Force Motors",
+   "tier": "full",
+   "source": "tijorifinance.com / simplywall.st",
+   "asOfDate": "2026-09-03",
+   "pe": 18.5,
+   "roe": 28.89,
+   "roce": 29.1,
+   "de": 0.006,
+   "opm": 16.08,
+   "roe3yr": null,
+   "flags": [
+    {
+     "text": "Almost debt free",
+     "positive": true
+    },
+    {
+     "text": "Good profit growth (62.4% CAGR over 5yrs)",
+     "positive": true
+    },
+    {
+     "text": "Piotroski F-Score 9 (Above Average)",
+     "positive": true
+    }
+   ]
+  },
+  "MTARTECH": {
+   "name": "MTAR Technologies",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 166,
+   "roe": 12.4,
+   "roce": 15.1,
+   "de": 0.46,
+   "opm": 21,
+   "roe3yr": 10,
+   "promoterHolding": 29.23,
+   "rating": "6.2/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 9,
+    "profitability": 7,
+    "balanceSheet": 6,
+    "cashQuality": 9,
+    "governance": 2,
+    "valuation": 1
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 130%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 365% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Promoter stake down 9.9 pts in 3 yrs (now 29.2%)",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 166",
+     "positive": false
+    }
+   ]
+  },
+  "SANSERA": {
+   "name": "Sansera Engineering",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 82.4,
+   "roe": 11.8,
+   "roce": 14.5,
+   "de": 0.24,
+   "opm": 19,
+   "roe3yr": 12.1,
+   "promoterHolding": 29.03,
+   "rating": "6.6/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 7,
+    "balanceSheet": 8,
+    "cashQuality": 6,
+    "governance": 3,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 64%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 51% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Promoter stake down 6.2 pts in 3 yrs (now 29.0%)",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 82",
+     "positive": false
+    }
+   ]
+  },
+  "INOXWIND": {
+   "name": "Inox Wind",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 29.3,
+   "roe": 7.5,
+   "roce": 10.6,
+   "de": 0.37,
+   "opm": 18,
+   "roe3yr": 7.43,
+   "promoterHolding": 44.18,
+   "rating": "3.7/10",
+   "ratingLabel": "Weak",
+   "scorecard": {
+    "growth": 3,
+    "profitability": 5,
+    "balanceSheet": 6,
+    "cashQuality": 0,
+    "governance": 3,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 39%",
+     "positive": false
+    },
+    {
+     "text": "Latest quarter profit down 36% YoY",
+     "positive": false
+    },
+    {
+     "text": "Customers take 353 days to pay",
+     "positive": false
+    },
+    {
+     "text": "Negative operating cash flow last year",
+     "positive": false
+    },
+    {
+     "text": "Promoter stake down 20.5 pts in 3 yrs (now 44.2%)",
+     "positive": false
+    }
+   ]
+  },
+  "CDSL": {
+   "name": "CDSL",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 56.6,
+   "roe": 24.5,
+   "roce": 32.0,
+   "de": 0.0,
+   "opm": 51,
+   "roe3yr": 29.2,
+   "promoterHolding": 15.0,
+   "rating": "6.9/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 8,
+    "balanceSheet": 9,
+    "cashQuality": 9,
+    "governance": 3,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.00)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 32%",
+     "positive": true
+    }
+   ]
+  },
+  "DREDGECORP": {
+   "name": "Dredging Corporation of India",
+   "tier": "partial",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "roe": 0.39,
+   "roce": 4,
+   "de": 0.98,
+   "opm": 21.1,
+   "promoterHolding": 73.47,
+   "rating": "4.6/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 2,
+    "balanceSheet": 4,
+    "cashQuality": 6,
+    "governance": 7
+   },
+   "flags": [
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Debt/equity 0.98 is high",
+     "positive": false
+    },
+    {
+     "text": "ROCE only 4.0%",
+     "positive": false
+    },
+    {
+     "text": "Partial data available - treat rating as indicative",
+     "positive": false
+    }
+   ]
+  },
+  "HAPPYFORGE": {
+   "name": "Happy Forgings",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 48.1,
+   "roe": 15.0,
+   "roce": 18.0,
+   "de": 0.16,
+   "opm": 31,
+   "roe3yr": 16,
+   "promoterHolding": 78.44,
+   "rating": "7.5/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "cashQuality": 8,
+    "governance": 7,
+    "valuation": 5
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 30%",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.16)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 18%",
+     "positive": true
+    }
+   ]
+  },
+  "ATGL": {
+   "name": "Adani Total Gas",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 84.4,
+   "roe": 14.4,
+   "roce": 15.3,
+   "de": 0.46,
+   "opm": 18,
+   "roe3yr": 17,
+   "promoterHolding": 74.8,
+   "rating": "6.2/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 6,
+    "balanceSheet": 6,
+    "cashQuality": 9,
+    "governance": 7,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Rich valuation: P/E 84",
+     "positive": false
+    }
+   ]
+  },
+  "TIMETECHNO": {
+   "name": "Time Technoplast",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 19.4,
+   "roe": 13.1,
+   "roce": 16.5,
+   "de": 0.18,
+   "opm": 14,
+   "roe3yr": 13.3,
+   "promoterHolding": 47.48,
+   "rating": "6.6/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 7,
+    "balanceSheet": 8,
+    "cashQuality": 4,
+    "governance": 5,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.18)",
+     "positive": true
+    }
+   ]
+  },
+  "JSWSTEEL": {
+   "name": "JSW Steel",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 20.4,
+   "roe": 10.2,
+   "roce": 11.0,
+   "de": 0.99,
+   "opm": 17,
+   "roe3yr": 8.97,
+   "promoterHolding": 44.29,
+   "rating": "6.9/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 9,
+    "profitability": 5,
+    "balanceSheet": 5,
+    "cashQuality": 9,
+    "governance": 5,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 157%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 225% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Debt/equity 0.99 is high",
+     "positive": false
+    }
+   ]
+  },
+  "JUSTDIAL": {
+   "name": "Just Dial",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 41.0,
+   "roe": 3.63,
+   "roce": 4.81,
+   "de": 0.02,
+   "roe3yr": 2,
+   "promoterHolding": 74.14,
+   "rating": "6.8/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 9,
+    "profitability": 2,
+    "balanceSheet": 9,
+    "cashQuality": 9,
+    "governance": 7,
+    "valuation": 5
+   },
+   "flags": [
+    {
+     "text": "Earnings include large other income",
+     "positive": false
+    },
+    {
+     "text": "TTM profit up 201%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 100% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.02)",
+     "positive": true
+    },
+    {
+     "text": "ROCE only 4.8%",
+     "positive": false
+    }
+   ]
+  },
+  "HFCL": {
+   "name": "HFCL",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 30.7,
+   "roe": 6.98,
+   "roce": 10.8,
+   "de": 0.39,
+   "opm": 21,
+   "roe3yr": 6.82,
+   "promoterHolding": 28.29,
+   "rating": "5.2/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 5,
+    "balanceSheet": 6,
+    "cashQuality": 1,
+    "governance": 2,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit up 435% YoY",
+     "positive": true
+    },
+    {
+     "text": "Customers take 163 days to pay",
+     "positive": false
+    },
+    {
+     "text": "Negative operating cash flow last year",
+     "positive": false
+    },
+    {
+     "text": "Promoter stake down 9.6 pts in 3 yrs (now 28.3%)",
+     "positive": false
+    }
+   ]
+  },
+  "ASTRAZEN": {
+   "name": "AstraZeneca Pharma India",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 81.8,
+   "roe": 23.3,
+   "roce": 29.3,
+   "de": 0.13,
+   "opm": 10,
+   "roe3yr": 23,
+   "promoterHolding": 75.0,
+   "rating": "5.2/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "cashQuality": 1,
+    "governance": 7,
+    "valuation": 2
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 19%",
+     "positive": false
+    },
+    {
+     "text": "Negative operating cash flow last year",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.13)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 29%",
+     "positive": true
+    },
+    {
+     "text": "Rich valuation: P/E 82",
+     "positive": false
+    }
+   ]
+  },
+  "3MINDIA": {
+   "name": "3M India",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 75.3,
+   "roe": 30,
+   "roce": 50,
+   "de": 0.1,
+   "opm": 17,
+   "roe3yr": 27.4,
+   "promoterHolding": 75,
+   "rating": "6.5/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 9,
+    "balanceSheet": 9,
+    "cashQuality": 7,
+    "governance": 7,
+    "valuation": 2
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 26%",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.10)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 50%",
+     "positive": true
+    }
+   ]
+  },
+  "JPPOWER": {
+   "name": "Jaiprakash Power Ventures",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 6.25,
+   "roe": 3.6,
+   "roce": 6.97,
+   "de": 0.27,
+   "opm": 30,
+   "roe3yr": 7.56,
+   "promoterHolding": 24.0,
+   "rating": "6.2/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 7,
+    "profitability": 2,
+    "balanceSheet": 8,
+    "cashQuality": 9,
+    "governance": 2,
+    "valuation": 8
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 61%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit down 82% YoY",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "ROCE only 7.0%",
+     "positive": false
+    },
+    {
+     "text": "Promoters have pledged 73% of their shares",
+     "positive": false
+    },
+    {
+     "text": "Low P/E 6.2",
+     "positive": true
+    }
+   ]
+  },
+  "ARE&M": {
+   "name": "Amara Raja Energy & Mobility",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 18.3,
+   "roe": 9.02,
+   "roce": 12.2,
+   "de": 0.08,
+   "opm": 10,
+   "roe3yr": 11.6,
+   "promoterHolding": 32.86,
+   "rating": "6.1/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 5,
+    "balanceSheet": 9,
+    "cashQuality": 6,
+    "governance": 5,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.08)",
+     "positive": true
+    }
+   ]
+  },
+  "ATUL": {
+   "name": "Atul",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 18.5,
+   "roe": 11.5,
+   "roce": 14.9,
+   "de": 0.03,
+   "opm": 17,
+   "roe3yr": 9.23,
+   "promoterHolding": 45.33,
+   "rating": "7.8/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 7,
+    "balanceSheet": 9,
+    "cashQuality": 9,
+    "governance": 6,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 42%",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.03)",
+     "positive": true
+    }
+   ]
+  },
+  "RELIGARE": {
+   "name": "Religare Enterprises",
+   "tier": "full",
+   "source": "tijorifinance.com / screener.in",
+   "asOfDate": "2026-09-04",
+   "pe": 90.59,
+   "roe": 4.98,
+   "roce": 8.52,
+   "de": 0.06,
+   "opm": 1.47,
+   "roe3yr": null,
+   "promoterHolding": 30.27,
+   "flags": [
+    {
+     "text": "Low leverage (D/E 0.06)",
+     "positive": true
+    },
+    {
+     "text": "Very thin operating margin (1.47%) — weak underlying profitability",
+     "positive": false
+    },
+    {
+     "text": "Reports repeated profits but pays no dividend",
+     "positive": false
+    },
+    {
+     "text": "Mutual fund holding decreasing (8.18%→7.14%)",
+     "positive": false
+    },
+    {
+     "text": "Very expensive on trailing earnings (P/E 90.6)",
+     "positive": false
+    }
+   ]
+  },
+  "JIOFIN": {
+   "name": "Jio Financial Services",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 81.3,
+   "roe": 1.19,
+   "roce": 1.86,
+   "roe3yr": 1.23,
+   "promoterHolding": 50.99,
+   "rating": "4.9/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 7,
+    "profitability": 3,
+    "governance": 6,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit down 51% YoY",
+     "positive": false
+    },
+    {
+     "text": "ROE 1.2%",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 81",
+     "positive": false
+    }
+   ]
+  },
+  "EPIGRAL": {
+   "name": "Epigral",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 15.1,
+   "roe": 16.0,
+   "roce": 15.5,
+   "de": 0.26,
+   "opm": 21,
+   "roe3yr": 18,
+   "promoterHolding": 68.83,
+   "rating": "6.2/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 3,
+    "profitability": 6,
+    "balanceSheet": 8,
+    "cashQuality": 7,
+    "governance": 7,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 29%",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    }
+   ]
+  },
+  "TRENT": {
+   "name": "Trent",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 89.4,
+   "roe": 27.7,
+   "roce": 28.3,
+   "de": 0.3,
+   "opm": 19,
+   "roe3yr": 28.6,
+   "promoterHolding": 37.01,
+   "rating": "7.0/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 9,
+    "balanceSheet": 8,
+    "cashQuality": 7,
+    "governance": 5,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "ROCE 28%",
+     "positive": true
+    },
+    {
+     "text": "Rich valuation: P/E 89",
+     "positive": false
+    }
+   ]
+  },
+  "MANGALAMGL": {
+   "name": "Mangalam Global Enterprise",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 17.8,
+   "roe": 16.2,
+   "roce": 17.0,
+   "de": 0.87,
+   "opm": 2.1,
+   "roe3yr": 15,
+   "promoterHolding": 68.77,
+   "rating": "7.0/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 9,
+    "profitability": 7,
+    "balanceSheet": 5,
+    "cashQuality": 7,
+    "governance": 6,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 47%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit down 48% YoY",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Debt/equity 0.87 is high",
+     "positive": false
+    },
+    {
+     "text": "Promoter stake down 6.2 pts in 3 yrs (now 68.8%)",
+     "positive": false
+    }
+   ]
+  },
+  "SAMMAANCAP": {
+   "name": "Sammaan Capital",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "roe": -3.21,
+   "roce": 4.92,
+   "de": 2.73,
+   "roe3yr": -2.07,
+   "promoterHolding": 33.32,
+   "rating": "3.3/10",
+   "ratingLabel": "Weak",
+   "scorecard": {
+    "growth": 1,
+    "profitability": 3,
+    "balanceSheet": 3,
+    "governance": 5,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 158%",
+     "positive": false
+    },
+    {
+     "text": "Heavily leveraged lender (borrowings 2.7x equity)",
+     "positive": false
+    },
+    {
+     "text": "ROE -3.2%",
+     "positive": false
+    }
+   ]
+  },
+  "DCXINDIA": {
+   "name": "DCX Systems",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "roe": -0.53,
+   "roce": 0.87,
+   "de": 0.0,
+   "opm": -3,
+   "roe3yr": 3.02,
+   "promoterHolding": 52.17,
+   "rating": "3.9/10",
+   "ratingLabel": "Weak",
+   "scorecard": {
+    "growth": 2,
+    "profitability": 1,
+    "balanceSheet": 9,
+    "cashQuality": 5,
+    "governance": 4,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 145%",
+     "positive": false
+    },
+    {
+     "text": "Latest quarter profit up 97% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.00)",
+     "positive": true
+    },
+    {
+     "text": "ROCE only 0.9%",
+     "positive": false
+    },
+    {
+     "text": "Promoter stake down 19.6 pts in 3 yrs (now 52.2%)",
+     "positive": false
+    }
+   ]
+  },
+  "WALCHANNAG": {
+   "name": "Walchandnagar Industries",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 114,
+   "roe": -4.41,
+   "roce": 4.17,
+   "de": 0.61,
+   "opm": 10,
+   "roe3yr": -15,
+   "promoterHolding": 31.55,
+   "rating": "4.0/10",
+   "ratingLabel": "Weak",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 2,
+    "balanceSheet": 4,
+    "cashQuality": 1,
+    "governance": 3,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 110%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 104% YoY",
+     "positive": true
+    },
+    {
+     "text": "Negative operating cash flow last year",
+     "positive": false
+    },
+    {
+     "text": "Debt/equity 0.61 is high",
+     "positive": false
+    },
+    {
+     "text": "ROCE only 4.2%",
+     "positive": false
+    },
+    {
+     "text": "Promoters have pledged 49% of their shares",
+     "positive": false
+    }
+   ]
+  },
+  "NATCOPHARM": {
+   "name": "Natco Pharma",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 20.4,
+   "roe": 17.1,
+   "roce": 17.4,
+   "de": 0.08,
+   "opm": 24,
+   "roe3yr": 23,
+   "promoterHolding": 46.22,
+   "rating": "6.2/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 1,
+    "profitability": 6,
+    "balanceSheet": 9,
+    "cashQuality": 9,
+    "governance": 6,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 46%",
+     "positive": false
+    },
+    {
+     "text": "Latest quarter profit down 61% YoY",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.08)",
+     "positive": true
+    }
+   ]
+  },
+  "NETWEB": {
+   "name": "Netweb Technologies",
+   "tier": "partial",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 73.3,
+   "roce": 37,
+   "de": 0.16,
+   "promoterHolding": 64.16,
+   "rating": "7.1/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 9,
+    "balanceSheet": 8,
+    "cashQuality": 7,
+    "governance": 5,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit up 342% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.16)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 37%",
+     "positive": true
+    },
+    {
+     "text": "Promoter stake down 11.3 pts in 3 yrs (now 64.2%)",
+     "positive": false
+    },
+    {
+     "text": "Partial data available - treat rating as indicative",
+     "positive": false
+    }
+   ]
+  },
+  "CONTROLPR": {
+   "name": "Control Print",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 29.9,
+   "roe": 9.52,
+   "roce": 16.4,
+   "de": 0.01,
+   "opm": 17,
+   "roe3yr": 17,
+   "promoterHolding": 53.22,
+   "rating": "6.0/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 2,
+    "profitability": 7,
+    "balanceSheet": 9,
+    "cashQuality": 7,
+    "governance": 6,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "TTM profit down 66%",
+     "positive": false
+    },
+    {
+     "text": "Latest quarter profit down 29% YoY",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.01)",
+     "positive": true
+    }
+   ]
+  },
+  "EPL": {
+   "name": "EPL",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 15.8,
+   "roe": 16.1,
+   "roce": 17.8,
+   "de": 0.34,
+   "opm": 19,
+   "roe3yr": 15,
+   "promoterHolding": 0,
+   "rating": "6.8/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 7,
+    "profitability": 7,
+    "balanceSheet": 6,
+    "cashQuality": 7,
+    "governance": 6,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "No promoter (Blackstone exited); institution-owned",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    }
+   ]
+  },
+  "SGMART": {
+   "name": "SG Mart",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 66.6,
+   "roe": 7.92,
+   "roce": 10.2,
+   "de": 0.17,
+   "opm": 3.2,
+   "roe3yr": 7.57,
+   "promoterHolding": 57.88,
+   "rating": "6.4/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 7,
+    "profitability": 5,
+    "balanceSheet": 8,
+    "cashQuality": 9,
+    "governance": 4,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit up 104% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.17)",
+     "positive": true
+    },
+    {
+     "text": "Promoter stake down 17.1 pts in 3 yrs (now 57.9%)",
+     "positive": false
+    }
+   ]
+  },
+  "SBIN": {
+   "name": "State Bank of India",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 11.8,
+   "roe": 15.4,
+   "roce": 6.13,
+   "roe3yr": 17,
+   "promoterHolding": 55.45,
+   "rating": "7.0/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "governance": 6,
+    "valuation": 8
+   },
+   "flags": [
+    {
+     "text": "ROE 15.4%",
+     "positive": true
+    },
+    {
+     "text": "Low P/E 11.8",
+     "positive": true
+    }
+   ]
+  },
+  "PARACABLES": {
+   "name": "Paramount Communications",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 25.5,
+   "roe": 8.01,
+   "roce": 12.4,
+   "de": 0.16,
+   "opm": 6,
+   "roe3yr": 12,
+   "promoterHolding": 45.88,
+   "rating": "5.1/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 7,
+    "profitability": 5,
+    "balanceSheet": 8,
+    "cashQuality": 1,
+    "governance": 4,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit up 83% YoY",
+     "positive": true
+    },
+    {
+     "text": "Negative operating cash flow last year",
+     "positive": false
+    },
+    {
+     "text": "Low debt (D/E 0.16)",
+     "positive": true
+    },
+    {
+     "text": "Promoter stake down 16.8 pts in 3 yrs (now 45.9%)",
+     "positive": false
+    }
+   ]
+  },
+  "DIVISLAB": {
+   "name": "Divi's Laboratories",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 100,
+   "roe": 16.5,
+   "roce": 22.0,
+   "de": 0.0,
+   "opm": 38,
+   "roe3yr": 15,
+   "promoterHolding": 51.87,
+   "rating": "6.9/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 8,
+    "balanceSheet": 9,
+    "cashQuality": 7,
+    "governance": 6,
+    "valuation": 2
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 38%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 64% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.00)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 22%",
+     "positive": true
+    },
+    {
+     "text": "Rich valuation: P/E 100",
+     "positive": false
+    }
+   ]
+  },
+  "DYNAMATECH": {
+   "name": "Dynamatic Technologies",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 132,
+   "roe": 6.67,
+   "roce": 10.2,
+   "de": 0.8,
+   "opm": 12,
+   "roe3yr": 7.57,
+   "promoterHolding": 41.5,
+   "rating": "5.8/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 9,
+    "profitability": 5,
+    "balanceSheet": 5,
+    "cashQuality": 7,
+    "governance": 5,
+    "valuation": 2
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 113%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 326% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Debt/equity 0.80 is high",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 132",
+     "positive": false
+    }
+   ]
+  },
+  "TATAPOWER": {
+   "name": "Tata Power",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 23.6,
+   "roe": 10.2,
+   "roce": 10.5,
+   "de": 1.93,
+   "opm": 20,
+   "roe3yr": 11,
+   "promoterHolding": 46.86,
+   "rating": "5.1/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 5,
+    "balanceSheet": 3,
+    "cashQuality": 5,
+    "governance": 6,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Debt/equity 1.93 is high",
+     "positive": false
+    }
+   ]
+  },
+  "TINNARUBR": {
+   "name": "Tinna Rubber & Infrastructure",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 25.4,
+   "roe": 22.1,
+   "roce": 22.5,
+   "de": 0.43,
+   "opm": 19,
+   "roe3yr": 27.9,
+   "promoterHolding": 67.21,
+   "rating": "7.2/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 8,
+    "balanceSheet": 6,
+    "cashQuality": 6,
+    "governance": 6,
+    "valuation": 6
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 51%",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "ROCE 22%",
+     "positive": true
+    },
+    {
+     "text": "Promoter stake down 6.6 pts in 3 yrs (now 67.2%)",
+     "positive": false
+    }
+   ]
+  },
+  "E2E": {
+   "name": "E2E Networks",
+   "tier": "partial",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 127,
+   "roe": -0.92,
+   "de": 0.28,
+   "promoterHolding": 39.4,
+   "rating": "5.9/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 6,
+    "balanceSheet": 8,
+    "cashQuality": 8,
+    "governance": 3,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit up 640% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "Promoter stake down 20.3 pts in 3 yrs (now 39.4%)",
+     "positive": false
+    },
+    {
+     "text": "Rich valuation: P/E 127",
+     "positive": false
+    },
+    {
+     "text": "Partial data available - treat rating as indicative",
+     "positive": false
+    }
+   ]
+  },
+  "GFLLIMITED": {
+   "name": "GFL Ltd",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 9.14,
+   "roe": 1.77,
+   "roce": 2.07,
+   "roe3yr": -0.5,
+   "promoterHolding": 68.72,
+   "rating": "5.7/10",
+   "ratingLabel": "Average",
+   "scorecard": {
+    "growth": 6,
+    "profitability": 3,
+    "governance": 7,
+    "valuation": 8
+   },
+   "flags": [
+    {
+     "text": "Holding company; value is its stake in Gujarat Fluorochemicals and others",
+     "positive": false
+    },
+    {
+     "text": "Latest quarter profit up 135% YoY",
+     "positive": true
+    },
+    {
+     "text": "ROE 1.8%",
+     "positive": false
+    },
+    {
+     "text": "Low P/E 9.1",
+     "positive": true
+    }
+   ]
+  },
+  "COALINDIA": {
+   "name": "Coal India",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 7.07,
+   "roe": 28.2,
+   "roce": 35.0,
+   "de": 0.12,
+   "opm": 25,
+   "roe3yr": 37.9,
+   "promoterHolding": 61.13,
+   "rating": "7.6/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 9,
+    "balanceSheet": 8,
+    "cashQuality": 9,
+    "governance": 6,
+    "valuation": 8
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit up 53% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.12)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 35%",
+     "positive": true
+    },
+    {
+     "text": "Low P/E 7.1",
+     "positive": true
+    }
+   ]
+  },
+  "VADILALIND": {
+   "name": "Vadilal Industries",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 23.3,
+   "roe": 19.8,
+   "roce": 22.0,
+   "de": 0.27,
+   "opm": 19,
+   "roe3yr": 24,
+   "promoterHolding": 64.72,
+   "rating": "8.0/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "cashQuality": 7,
+    "governance": 7,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 79%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 64% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "ROCE 22%",
+     "positive": true
+    }
+   ]
+  },
+  "ASTRAMICRO": {
+   "name": "Astra Microwave Products",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 84.9,
+   "roe": 16.0,
+   "roce": 20.3,
+   "de": 0.36,
+   "opm": 31,
+   "roe3yr": 15,
+   "promoterHolding": 6.45,
+   "rating": "6.5/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 8,
+    "profitability": 8,
+    "balanceSheet": 6,
+    "cashQuality": 8,
+    "governance": 4,
+    "valuation": 3
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 34%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 114% YoY",
+     "positive": true
+    },
+    {
+     "text": "Customers take 216 days to pay",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "ROCE 20%",
+     "positive": true
+    },
+    {
+     "text": "Rich valuation: P/E 85",
+     "positive": false
+    }
+   ]
+  },
+  "TATATECH": {
+   "name": "Tata Technologies",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 40.5,
+   "roe": 16.3,
+   "roce": 20.9,
+   "de": 0.24,
+   "opm": 16,
+   "roe3yr": 19,
+   "promoterHolding": 55.17,
+   "rating": "6.8/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "cashQuality": 9,
+    "governance": 6,
+    "valuation": 4
+   },
+   "flags": [
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "ROCE 21%",
+     "positive": true
+    }
+   ]
+  },
+  "GPIL": {
+   "name": "Godawari Power & Ispat",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 18.6,
+   "roe": 15.3,
+   "roce": 20.5,
+   "de": 0.12,
+   "opm": 19,
+   "roe3yr": 18,
+   "promoterHolding": 63.16,
+   "rating": "7.1/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 4,
+    "profitability": 8,
+    "balanceSheet": 8,
+    "cashQuality": 9,
+    "governance": 6,
+    "valuation": 7
+   },
+   "flags": [
+    {
+     "text": "Latest quarter profit down 38% YoY",
+     "positive": false
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.12)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 20%",
+     "positive": true
+    }
+   ]
+  },
+  "WAAREEENER": {
+   "name": "Waaree Energies",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 14.2,
+   "roe": 32.5,
+   "roce": 38.4,
+   "de": 0.33,
+   "opm": 20,
+   "roe3yr": 31.0,
+   "promoterHolding": 64.12,
+   "rating": "7.4/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 9,
+    "balanceSheet": 6,
+    "cashQuality": 4,
+    "governance": 7,
+    "valuation": 8
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 44%",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow negative last year (heavy capex or working capital)",
+     "positive": false
+    },
+    {
+     "text": "ROCE 38%",
+     "positive": true
+    },
+    {
+     "text": "Low P/E 14.2",
+     "positive": true
+    }
+   ]
+  },
+  "WENDT": {
+   "name": "Wendt (India)",
+   "tier": "partial",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 55.7,
+   "roce": 22.4,
+   "de": 0.0,
+   "rating": "6.7/10",
+   "ratingLabel": "Good",
+   "scorecard": {
+    "growth": 5,
+    "profitability": 8,
+    "balanceSheet": 9,
+    "valuation": 5
+   },
+   "flags": [
+    {
+     "text": "Debt-free; only screen data available",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.00)",
+     "positive": true
+    },
+    {
+     "text": "ROCE 22%",
+     "positive": true
+    },
+    {
+     "text": "Partial data available - treat rating as indicative",
+     "positive": false
+    }
+   ]
+  },
+  "MANALIPETC": {
+   "name": "Manali Petrochemicals",
+   "tier": "full",
+   "source": "screener.in (consolidated)",
+   "asOfDate": "2026-12-25",
+   "pe": 7.07,
+   "roe": 6.01,
+   "roce": 7.25,
+   "de": 0.09,
+   "opm": 17,
+   "roe3yr": 3.81,
+   "promoterHolding": 44.87,
+   "rating": "7.5/10",
+   "ratingLabel": "Strong",
+   "scorecard": {
+    "growth": 10,
+    "profitability": 3,
+    "balanceSheet": 9,
+    "cashQuality": 9,
+    "governance": 5,
+    "valuation": 8
+   },
+   "flags": [
+    {
+     "text": "TTM profit up 217%",
+     "positive": true
+    },
+    {
+     "text": "Latest quarter profit up 234% YoY",
+     "positive": true
+    },
+    {
+     "text": "Free cash flow positive last year",
+     "positive": true
+    },
+    {
+     "text": "Low debt (D/E 0.09)",
+     "positive": true
+    },
+    {
+     "text": "ROCE only 7.2%",
+     "positive": false
+    },
+    {
+     "text": "Low P/E 7.1",
+     "positive": true
+    }
+   ]
+  }
+ }
 }
