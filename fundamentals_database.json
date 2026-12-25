@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Manually-researched, curated fundamentals data with qualitative flags (promoter holding trends, red/green flags, etc). Takes priority over the app's live /fundamentals worker endpoint when a stock exists here. Fetched by the app at runtime from GitHub, so updates to this file don't require rebuilding/redeploying the app itself.",
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-25",
     "stockCount": 27,
     "schema": {
       "name": "Display name",
@@ -61,15 +61,50 @@
     "GENESYS": {
       "name": "Genesys International",
       "tier": "full",
-      "source": "tijorifinance.com",
-      "asOfDate": "2026-09-03",
-      "pe": 23.36,
-      "roe": 10.12,
-      "roce": null,
+      "source": "screener.in + Q2 FY27 results (13-Nov-2026)",
+      "asOfDate": "2026-12-25",
+      "pe": 34.4,
+      "roe": 5.72,
+      "roce": 8.32,
       "de": 0.2,
-      "opm": 39.34,
-      "roe3yr": null,
-      "flags": []
+      "opm": 30,
+      "roe3yr": 7.1,
+      "promoterHolding": 32.72,
+      "rating": "4.5/10",
+      "scorecard": {
+        "growth": 6,
+        "profitability": 4,
+        "balanceSheet": 6,
+        "cashQuality": 3,
+        "governance": 4,
+        "valuation": 6
+      },
+      "flags": [
+        {
+          "text": "TTM profit down 50%; Q2 FY27 profit down 46% YoY",
+          "positive": false
+        },
+        {
+          "text": "Customers take 226 days to pay; FY26 free cash flow negative, H1 FY27 operating cash flow -Rs 42.6 Cr",
+          "positive": false
+        },
+        {
+          "text": "Operating margin fell from 46% (FY25) to ~30%; ROE ~6%, ROCE ~8%",
+          "positive": false
+        },
+        {
+          "text": "Promoter holding low at 32.7% (down 6.9 pts over 3 yrs, up slightly last quarter)",
+          "positive": false
+        },
+        {
+          "text": "Low debt (D/E ~0.2); Rs 64 Cr QIP funds unspent, Rs 40 Cr proposed for bank-debt repayment",
+          "positive": true
+        },
+        {
+          "text": "5-yr sales CAGR 33%, profit CAGR 32%; trades at 1.2x book",
+          "positive": true
+        }
+      ]
     },
     "LINDEINDIA": {
       "name": "Linde India",
