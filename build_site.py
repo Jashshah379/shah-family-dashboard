@@ -19,6 +19,17 @@ code = m.group(1)
 ver = hashlib.sha1(code.encode("utf-8")).hexdigest()[:10]
 
 app = ("try{(function(){" + code + "\n})();}catch(e){window.__appErr=(e&&e.message)||String(e);}\n")
+# safe size trim (whitespace + syntax only, no renaming); if esbuild is unavailable the plain file is used
+import subprocess, tempfile
+try:
+    tmp = os.path.join(out, "_app_raw.js")
+    open(tmp, "w", encoding="utf-8").write(app)
+    r = subprocess.run(["npx", "--yes", "esbuild@0.21.5", tmp, "--minify-whitespace", "--minify-syntax", "--target=es2019", "--log-level=error"], capture_output=True, text=True, timeout=120)
+    if r.returncode == 0 and len(r.stdout) > 1000 and "__appErr" in r.stdout:
+        app = r.stdout
+    os.remove(tmp)
+except Exception:
+    pass
 open(os.path.join(out, "app.js"), "w", encoding="utf-8").write(app)
 
 old_boot = "var compiled = document.getElementById('jsx').textContent;\n    try { (new Function(compiled))(); }\n    catch(e) { throw new Error('Runtime: '+e.message); }\n"
