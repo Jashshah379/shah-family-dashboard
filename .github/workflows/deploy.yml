@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Prepare site folder
+        env:
+          SFD_PASSPHRASE: ${{ secrets.SFD_PASSPHRASE }}
         run: |
           mkdir _site
           # Previously this only copied index.html — every other file
@@ -33,7 +35,13 @@ jobs:
           # That's the real reason the app icon, favicon, and service worker
           # never actually updated on the live site all session.
           # app code is split into a cached app.js (faster repeat loads); falls back to the plain page if the build step fails
-          python3 build_site.py index.html _site || cp index.html _site/
+          # If the SFD_PASSPHRASE secret is set, the app + data are published encrypted and the build must not fall back to plain text
+          if [ -n "$SFD_PASSPHRASE" ]; then
+            pip install --quiet cryptography
+            python3 build_site.py index.html _site
+          else
+            python3 build_site.py index.html _site || cp index.html _site/
+          fi
           cp .nojekyll _site/
           cp capital-gains.html capital-gains.enc robots.txt _site/
           cp -r vendor _site/
